@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Bases</title>
+</head>
+
+<body>
+    <div class="main">
+        <h1>Conversor de Bases Numéricas</h1>
+        
+        <div class="input-container">
+            <label for="base_entrada">Base de Entrada:</label>
+            <select id="base_entrada" onchange="converter()">
+                <option value="10">Decimal (Base 10)</option>
+                <option value="2">Binário (Base 2)</option>
+                <option value="16">Hexadecimal (Base 16)</option>
+                <option value="8">Octal (Base 8)</option>
+            </select>
+        </div>
+
+        <div class="input-container">
+            <label>Número:</label>
+            <input type="text" id="numero_entrada" placeholder="Digite um número" oninput="converter()">
+        </div>
+
+        <h2>Resultados da Conversão:</h2>
+        <div class="result-container">
+            <div class="result_box_decimal" id="result_box_decimal">
+                <label>Decimal (Base 10):</label>
+            </div>
+            <div class="result_box_binário" id="result_box_binário">
+                <label>Binário (Base 2):</label>
+            </div>
+            <div class="result_box_hexadecimal" id="result_box_hexadecimal">
+                <label>Hexadecimal (Base 16):</label>
+            </div>
+            <div class="result_box_octal" id="result_box_octal">
+                <label>Octal (Base 8):</label>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        function converter() {
+
+            let numero = numero_entrada.value;
+            let base = base_entrada.value;
+            if (numero) {
+                if (base == 10) {
+                    console.log(numero)
+                    numero = Number(numero)
+                    result_box_decimal.innerHTML = 'Decimal (Base 10):<br>' + numero;
+                    result_box_octal.innerHTML = 'Octal (Base 8):<br>' + numero.toString(8);
+                    result_box_hexadecimal.innerHTML = 'Hexadecimal (Base 16):<br>' + numero.toString(16).toUpperCase();
+                    result_box_binário.innerHTML = 'Binário (Base 2):<br>' + numero.toString(2);
+                } else if (base == 16) {
+                    result_box_decimal.innerHTML = 'Decimal (Base 10):<br>' + parseInt(numero, 16);
+                    result_box_octal.innerHTML = 'Octal (Base 8):<br>' + parseInt(numero, 16).toString(8);
+                    result_box_hexadecimal.innerHTML = 'Hexadecimal (Base 16):<br>' + numero.toUpperCase();
+                    result_box_binário.innerHTML = 'Binário (Base 2):<br>' + parseInt(numero, 16).toString(2);
+                } else if (base == 8) {
+                    numero = Number(numero)
+                    result_box_decimal.innerHTML = 'Decimal (Base 10):<br>' + parseInt(numero, 8);
+                    result_box_octal.innerHTML = 'Octal (Base 8):<br>' + numero;
+                    result_box_hexadecimal.innerHTML = 'Hexadecimal (Base 16):<br>' + parseInt(numero, 8).toString(16).toUpperCase();
+                    result_box_binário.innerHTML = 'Binário (Base 2):<br>' + parseInt(numero, 8).toString(2);
+                } else if (base == 2) {
+                    numero = Number(numero)
+                    result_box_decimal.innerHTML = 'Decimal (Base 10):<br>' + parseInt(numero, 2);
+                    result_box_octal.innerHTML = 'Octal (Base 8):<br>' + parseInt(numero, 2).toString(8);
+                    result_box_hexadecimal.innerHTML = 'Hexadecimal (Base 16):<br>' + parseInt(numero, 2).toString(16).toUpperCase();
+                    result_box_binário.innerHTML = 'Binário (Base 2):<br>' + parseInt(numero, 2).toString(2);
+                } 
+                
+                else {
+                    alert("Erro! Selecione uma base")
+                }
+                
+            }
+        }
+
+    </script>
+</body>
+
+</html>
+
